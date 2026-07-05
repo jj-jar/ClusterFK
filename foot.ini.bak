@@ -1,0 +1,43 @@
+# Premium Cyan Frost Matrix Foot Configuration - v3.0 Accessible
+
+# Core Window Layout Parameters
+font=monospace:size=16
+pad=8x8                             # Clean 8-pixel interior breathing padding
+initial-window-mode=windowed        # Standard window rendering layout
+
+[scrollback]
+lines=5000
+
+[cursor]
+color=0c0d12 00ffff
+
+# Cyan Frost Matrix High-Contrast Accessibility Palette
+[colors]
+background=0c0d12  # Deep Matte Midnight Backdrop
+foreground=f2f4f8  # Stark High-Visibility White Reading Text
+
+## Normal colors (Deep Base Matrix Layers)
+regular0=1c1e26  # Heavy Muted Charcoal Border Dark
+regular1=00cccc  # Deep Cold Cyan (Alert Contexts)
+regular2=00ffcc  # Luminescent Electric Teal
+regular3=e4e7ee  # Bright Secondary White
+regular4=00ffff  # Clear Neon Cyan (Primary Focus Vector)
+regular5=4c566a  # Mid-Tone Steel Slate Blue
+regular6=00ffff  # Clear Neon Cyan Accent
+regular7=ffffff  # Pure Chalk White
+
+## Bright colors (High-Intensity Luminescent Pop Layers)
+bright0=2d313f   # Bright Structural Gray Outline
+bright1=33ffff   # Blinding Glowing Cyan
+bright2=55ffdd   # Bright High-Visibility Teal
+bright3=ffffff   # Intense Pure Highlight White
+bright4=33ffff   # Blinding Glowing Cyan Focus
+bright5=88c0d0   # Distinct Icy Frost Cyan
+bright6=55ffff   # Bright High-Contrast Cyan Accent
+bright7=ffffff   # Maximum Bright White
+
+# Retain Persistent Copy-and-Paste Shortcuts
+[key-bindings]
+clipboard-copy=Control+Shift+c XF86Copy
+clipboard-paste=Control+Shift+v XF86Paste
+primary-paste=Shift+Insert

@@ -1,0 +1,30 @@
+#!/bin/bash
+export XDG_RUNTIME_DIR="/run/user/1000"
+
+# 1. Isolate strictly the Sinks chunk block from the rest of the file layout
+SINKS_BLOCK=$(wpctl status 2>/dev/null | awk '/├─ Sinks:/,/^$/')
+
+# 2. Extract current active pointer state from that specific section block
+CURRENT_ID=$(echo "$SINKS_BLOCK" | grep '*' | grep -oE '[0-9]+\.' | head -n 1 | tr -d '.')
+
+# 3. Extract the unique hardware node numbers cleanly using text identifiers
+LIVE_SPEAKER_ID=$(echo "$SINKS_BLOCK" | grep -i "Ryzen HD Audio" | grep -oE '[0-9]+\.' | head -n 1 | tr -d '.')
+LIVE_HEADSET_ID=$(echo "$SINKS_BLOCK" | grep -i "Gaming Headset" | grep -oE '[0-9]+\.' | head -n 1 | tr -d '.')
+LIVE_HDMI_ID=$(echo "$SINKS_BLOCK" | grep -i "AD107 High Definition" | grep -oE '[0-9]+\.' | head -n 1 | tr -d '.')
+
+# 4. Handle the dynamic rotation sequence loop cleanly
+if [ "$CURRENT_ID" = "$LIVE_SPEAKER_ID" ] && [ -n "$LIVE_HEADSET_ID" ]; then
+    TARGET=$LIVE_HEADSET_ID
+    echo "Switched output -> Razer Kraken Headset (Node: $LIVE_HEADSET_ID)"
+elif [ "$CURRENT_ID" = "$LIVE_HEADSET_ID" ] && [ -n "$LIVE_HDMI_ID" ]; then
+    TARGET=$LIVE_HDMI_ID
+    echo "Switched output -> NVidia HDMI Monitor (Node: $LIVE_HDMI_ID)"
+else
+    TARGET=$LIVE_SPEAKER_ID
+    echo "Switched output -> Ryzen Motherboard Speakers (Node: $LIVE_SPEAKER_ID)"
+fi
+
+# 5. Execute the routing switch using the resolved live ID number
+if [ -n "$TARGET" ]; then
+    wpctl set-default "$TARGET" 2>/dev/null
+fi
