@@ -1,0 +1,7 @@
+.Trash-1000/
+downloads/
+media/
+jellyplex/
+*.tar.gz
+*.tgz
+*.iso

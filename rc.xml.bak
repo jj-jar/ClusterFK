@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<labwc_config>
+  <keyboard>
+    <default />
+    <!-- INTERACTIVE SCREENSHOT ROUTING TO CLIPBOARD -->
+    <keybind key="Print">
+      <action name="Execute" command="/home/jelly/.local/bin/clip-snap" />
+    </keybind>
+  </keyboard>
+
+  <!-- CYAN FROST MATRIX THEME BLUEPRINT -->
+  <theme>
+    <border>
+      <width>2</width>
+      <active>#00ffff</active>   <!-- Glowing Neon Cyan for focused window -->
+      <inactive>#1c1e26</inactive> <!-- Muted Dark Charcoal for unfocused windows -->
+    </border>
+    <titlebar>
+      <enabled>no</enabled>       <!-- Strip out thick stock titlebars for maximum space -->
+    </titlebar>
+  </theme>
+</labwc_config>
